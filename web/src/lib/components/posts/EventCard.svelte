@@ -85,7 +85,11 @@
 						{feed_item.title}
 					</Card.Title>
 				{/if}
-				<div class="flex flex-row items-center justify-between gap-2">
+				<div
+					class={in_feed
+						? "flex flex-row items-center justify-between gap-2"
+						: "flex flex-col items-start gap-1"}
+				>
 					<Card.Description>
 						{#if isSchedulingTime(feed_item)}
 							Scheduling a time

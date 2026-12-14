@@ -444,6 +444,63 @@ RSpec.describe "Events", type: :request do
       expect(event.visible_to?(other_user)).to be false
     end
 
+    it 'updates a private event that has rsvps from non-friends' do
+      friend1 = create(:user)
+      Friendship.create_bidirectional_friendship!(@my_user, friend1)
+      post "/events", params: {
+        title: 'k flay',
+        start_date_time: DateTime.now + 5.days,
+        privacy: "specific",
+        invited_friend_ids: [friend1.id]
+      }, headers: @headers
+      event = Event.find(JSON.parse(response.body)['id'])
+      Rsvp.create!(user: other_user, event: event, status: :going)
+      Rsvp.create!(user: @my_user, event: event, status: :going)
+
+      patch "/events/#{event.id}", params: {
+        title: "new title",
+        privacy: "specific",
+        invited_friend_ids: [friend1.id, other_user.id, @my_user.id]
+      }, headers: @headers
+
+      expect(response).to have_http_status(:ok)
+      event.reload
+      expect(event.rsvps.size).to eq(3)
+      expect(event.visible_to?(friend1)).to be true
+      expect(event.visible_to?(other_user)).to be true
+    end
+
+    it 'drops unfriended users from the audience instead of failing' do
+      friend1 = create(:user)
+      friend2 = create(:user)
+      ex_friend = create(:user)
+      [friend1, friend2, ex_friend].each { |f| Friendship.create_bidirectional_friendship!(@my_user, f) }
+      post "/events", params: {
+        title: 'k flay',
+        start_date_time: DateTime.now + 5.days,
+        privacy: "specific",
+        privacy_user_ids: [ex_friend.id],
+        invited_friend_ids: [friend1.id]
+      }, headers: @headers
+      event = Event.find(JSON.parse(response.body)['id'])
+      Friendship.where(user: [@my_user, ex_friend], friend: [@my_user, ex_friend]).destroy_all
+
+      # privacy unchanged, new invitee merged into the existing audience
+      patch "/events/#{event.id}", params: { invited_friend_ids: [friend1.id, friend2.id] }, headers: @headers
+      expect(response).to have_http_status(:ok)
+
+      # privacy resent by the form with the ex-friend still in it
+      patch "/events/#{event.id}", params: {
+        privacy: "specific",
+        privacy_user_ids: [ex_friend.id],
+        invited_friend_ids: [friend1.id, friend2.id]
+      }, headers: @headers
+      expect(response).to have_http_status(:ok)
+
+      audience_ids = event.feed_item.feed_item_audiences.pluck(:user_id)
+      expect(audience_ids).to contain_exactly(friend1.id, friend2.id)
+    end
+
     it 'switches an event to public' do
       event = create(:event, user: @my_user)
       event.apply_privacy!(visibility: "specific")

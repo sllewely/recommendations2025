@@ -123,7 +123,11 @@ class EventsController < ApplicationController
       }
     end
     if privacy[:visibility] == "specific"
-      privacy[:user_ids] = (privacy[:user_ids] + invited_friend_ids).uniq
+      # rsvps and existing audiences can include non-friends (self-rsvps, unfriended
+      # users, the owner); rsvp'd users can already see the event through their rsvp,
+      # so drop non-friends instead of failing
+      user_ids = (privacy[:user_ids] + invited_friend_ids).uniq
+      privacy[:user_ids] = current_user.friends.where(id: user_ids).pluck(:id)
     end
     privacy
   end

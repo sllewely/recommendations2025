@@ -1,7 +1,7 @@
 <script lang="ts">
+	import Avatar from "$lib/components/users/Avatar.svelte";
 	import { Button } from "$lib/components/ui/button/index.js";
 	import type { User } from "$lib/api_calls/types";
-	import bblogo from "$lib/assets/android-launchericon-72-72.png";
 
 	let {
 		friend,
@@ -17,17 +17,11 @@
 </script>
 
 <li class="flex items-center gap-2 mb-2">
-	<div class="rounded-full w-8 h-8 overflow-hidden mr-1 shrink-0">
-		{#if friend.profile_photo_url}
-			<img src={"https://" + friend.profile_photo_url} alt="profile picture" />
-		{:else}
-			<img src={bblogo} alt="profile picture" />
-		{/if}
-	</div>
+	<Avatar user={friend} class="h-8 mr-1" />
 	<p>{friend.name}</p>
 	<Button
 		type="button"
-		class="rounded hover:bg-orange-500 text-teal-700 font-semibold hover:text-white py-2 px-1 h-6 border border-teal-500 hover:border-transparent"
+		class="border border-dashed border-yellow-600 text-yellow-600 hover:border-solid hover:border-yellow-700 hover:text-yellow-700 dark:border-yellow-400 dark:text-yellow-400 dark:hover:border-yellow-300 dark:hover:text-yellow-300 cursor-pointer px-3 py-1.5 text-sm h-6"
 		variant="outline"
 		aria-label={buttonAriaLabel}
 		{onclick}

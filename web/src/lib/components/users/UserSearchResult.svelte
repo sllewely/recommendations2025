@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Avatar from "$lib/components/users/Avatar.svelte";
 	import { enhance } from "$app/forms";
 	import Link from "$lib/components/text/Link.svelte";
 	import PlusCircle from "$lib/components/posts/PlusCircle.svelte";
@@ -6,7 +7,6 @@
 	import FormButton from "$lib/components/form/FormButton.svelte";
 	import Form from "$lib/components/form/Form.svelte";
 	import { Button } from "$lib/components/ui/button";
-	import bblogo from "$lib/assets/android-launchericon-72-72.png";
 
 	let { user, is_friend, is_pending } = $props();
 
@@ -14,16 +14,10 @@
 </script>
 
 <div
-	class="p-2 my-2 border-1 border-gray-200 rounded-sm flex flex-row justify-between items-center"
+	class="p-2 my-2 border-1 border-zinc-200 rounded-sm flex flex-row justify-between items-center"
 >
 	<div class="flex flex-row items-center">
-		<div class="rounded-full w-10 h-10 overflow-hidden mr-2 shrink-0">
-			{#if user.profile_photo_url}
-				<img src={"https://" + user.profile_photo_url} alt="profile picture" />
-			{:else}
-				<img src={bblogo} alt="profile picture" />
-			{/if}
-		</div>
+		<Avatar {user} class="h-10 mr-2" />
 		<span>
 			<Link url="/users/{user.id}"><p>{user.name}</p></Link>
 		</span>

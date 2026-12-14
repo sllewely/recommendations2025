@@ -2,7 +2,7 @@
 </script>
 
 <div
-	class="rounded-full border-2 bg-white border-teal-700 hover:bg-teal-700 w-12 h-12 flex justify-center"
+	class="rounded-full border border-dashed border-yellow-600 text-yellow-600 hover:border-solid dark:border-yellow-400 dark:text-yellow-400 w-12 h-12 flex justify-center"
 >
-	<div class="text-2xl text-teal-300 font-bold place-self-center">+</div>
+	<div class="text-2xl font-bold place-self-center">+</div>
 </div>

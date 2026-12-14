@@ -28,7 +28,7 @@
 	}).format(localizedCreateTime.toDate());
 </script>
 
-<div class="p-4 border-1 border-gray-200 rounded-sm flex flex-row gap-4">
+<div class="p-4 border-1 border-zinc-200 rounded-sm flex flex-row gap-4">
 	<div class="flex flex-row justify-between w-100% grow">
 		<UserCard user={pending_friend_request.incoming_friend} />
 		<div>
@@ -61,7 +61,7 @@
 			<input type="hidden" name="user_id" value={pending_friend_request["incoming_friend"]["id"]} />
 			<Button
 				type="submit"
-				class="bg-transparent hover:bg-orange-500 text-teal-700 font-semibold hover:text-white py-2 px-4 border border-teal-500 hover:border-transparent rounded"
+				class="border border-dashed border-yellow-600 text-yellow-600 hover:border-solid hover:border-yellow-700 hover:text-yellow-700 dark:border-yellow-400 dark:text-yellow-400 dark:hover:border-yellow-300 dark:hover:text-yellow-300 cursor-pointer px-3 py-1.5 text-sm"
 				disabled={updating}
 			>
 				{#if updating}

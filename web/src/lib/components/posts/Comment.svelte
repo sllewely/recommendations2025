@@ -82,34 +82,34 @@
 		<div class="flex justify-between items-center">
 			<div class="flex items-center gap-2">
 				<p
-					class="inline-flex items-center mr-1 text-sm text-gray-900 dark:text-white font-semibold"
+					class="inline-flex items-center mr-1 text-sm text-zinc-900 dark:text-white font-semibold"
 				>
 					<Link url="/users/{comment.user.id}">{comment.user.name}</Link>
 				</p>
 				{#if comment.user?.friendship_status}
 					<FriendshipBadge status={comment.user.friendship_status} />
 				{/if}
-				<p class="text-sm text-gray-600 dark:text-gray-400">
+				<p class="text-sm text-zinc-600 dark:text-zinc-400">
 					{formattedCreateTime}
 				</p>
 			</div>
 			{#if is_mine && ondelete && onupdate && !editing}
 				<div class="flex items-center gap-1 ml-auto pl-2 text-xs">
 					{#if confirming}
-						<span class="text-gray-600 dark:text-gray-400">Delete?</span>
+						<span class="text-zinc-600 dark:text-zinc-400">Delete?</span>
 						<button
 							class="text-red-600 hover:underline disabled:opacity-50"
 							disabled={deleting}
 							onclick={delete_comment}>Yes</button
 						>
 						<button
-							class="text-gray-600 dark:text-gray-400 hover:underline"
+							class="text-zinc-600 dark:text-zinc-400 hover:underline"
 							disabled={deleting}
 							onclick={() => (confirming = false)}>No</button
 						>
 					{:else}
 						<button
-							class="text-gray-400 hover:text-gray-900 dark:hover:text-white"
+							class="text-zinc-400 hover:text-zinc-900 dark:hover:text-white"
 							aria-label="Edit comment"
 							title="Edit comment"
 							onclick={start_editing}
@@ -117,7 +117,7 @@
 							<Pencil size={14} />
 						</button>
 						<button
-							class="text-gray-400 hover:text-red-600"
+							class="text-zinc-400 hover:text-red-600"
 							aria-label="Delete comment"
 							title="Delete comment"
 							onclick={() => (confirming = true)}
@@ -141,7 +141,7 @@
 		{:else}
 			<!-- reactions sit in the bottom right corner, beside the body -->
 			<div class="flex items-end gap-2 text-left">
-				<div class="min-w-0 flex-1 text-gray-500 dark:text-gray-400">
+				<div class="min-w-0 flex-1 text-zinc-500 dark:text-zinc-400">
 					<!-- ~2 lines: two 1.5rem lines plus the paragraph's top margin -->
 					<TruncatedContent
 						text={comment.body}

@@ -29,7 +29,7 @@
 						{...props}
 						role="img"
 						aria-label={current.label}
-						class="inline-flex text-gray-500 dark:text-gray-400 {className}"
+						class="inline-flex text-zinc-500 dark:text-zinc-400 {className}"
 					>
 						<current.icon class="size-3.5" />
 					</span>

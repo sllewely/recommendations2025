@@ -145,7 +145,7 @@
 					<Link url="/users/{data.event.user.id}">{data.event.user.name}</Link>
 				</span>'s event
 			</div>
-			<!--        <div><span class="font-bold"><a class="text-teal-400 hover:text-orange-400" href="/users/{data.event.creator_id}">{data.event.creator_name}</a></span> posted an upcoming event</div>-->
+			<!--        <div><span class="font-bold"><a class="text-amber-500 dark:text-amber-400 hover:underline" href="/users/{data.event.creator_id}">{data.event.creator_name}</a></span> posted an upcoming event</div>-->
 			<!--        </svelte:boundary>-->
 			<div class="flex flex-row items-center gap-1.5">
 				<span class="text-sm">posted at {formattedCreateTime}</span>
@@ -196,7 +196,7 @@
 							/>
 							<Separator class="my-4" />
 						{/if}
-						<div class="text-sm text-gray-500">
+						<div class="text-sm text-zinc-500">
 							{#if data.event.address}
 								<span>at {data.event.address}</span>
 							{/if}

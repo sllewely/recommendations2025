@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Avatar from "$lib/components/users/Avatar.svelte";
 	import { enhance } from "$app/forms";
 	import { goto } from "$app/navigation";
 	import { type SuperValidated, type Infer, superForm } from "sveltekit-superforms";
@@ -19,7 +20,6 @@
 	import type { AudienceMember } from "$lib/components/form/AudiencePicker.svelte";
 	import type { ApiResponse, Post } from "$lib/api_calls/types";
 	import { Spinner } from "$lib/components/ui/spinner";
-	import bblogo from "$lib/assets/android-launchericon-72-72.png";
 
 	let {
 		data,
@@ -144,16 +144,7 @@
 														<div class="flex flex-col gap-1">
 															{#each user_search_results as user}
 																<div class="flex flex-row items-center gap-2">
-																	<div class="rounded-full w-6 h-6 overflow-hidden shrink-0">
-																		{#if user.profile_photo_url}
-																			<img
-																				src={"https://" + user.profile_photo_url}
-																				alt="profile picture"
-																			/>
-																		{:else}
-																			<img src={bblogo} alt="profile picture" />
-																		{/if}
-																	</div>
+																	<Avatar {user} class="h-6" />
 																	<div>
 																		{user.name}
 																	</div>

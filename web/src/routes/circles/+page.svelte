@@ -32,7 +32,7 @@
 				<Card>
 					<div class="flex flex-row items-baseline gap-2">
 						<span class="font-bold">{circle.name}</span>
-						<span class="text-sm text-gray-500">
+						<span class="text-sm text-zinc-500">
 							{circle.members?.length ?? 0}
 							{(circle.members?.length ?? 0) === 1 ? "member" : "members"}
 						</span>
@@ -44,7 +44,7 @@
 							{/each}
 						</div>
 					{:else}
-						<p class="text-sm text-gray-500 pt-2">No members in this circle yet.</p>
+						<p class="text-sm text-zinc-500 pt-2">No members in this circle yet.</p>
 					{/if}
 				</Card>
 			{/each}

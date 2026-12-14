@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Avatar from "$lib/components/users/Avatar.svelte";
 	import { enhance } from "$app/forms";
 
 	import H1 from "$lib/components/text/H1.svelte";
@@ -15,7 +16,6 @@
 	import type { User, FriendStatus, FriendsMap, Circle } from "$lib/api_calls/types";
 	import Link from "$lib/components/text/Link.svelte";
 	import FriendStatusButton from "$lib/components/users/FriendStatusButton.svelte";
-	import bblogo from "$lib/assets/android-launchericon-72-72.png";
 	import { CircleDashed, Search, Users } from "lucide-svelte";
 
 	interface Props {
@@ -121,12 +121,12 @@
 
 <!-- Mobile toggle buttons -->
 <div class="md:hidden mb-4">
-	<div class="flex bg-gray-200 rounded-lg p-1">
+	<div class="flex bg-zinc-200 rounded-lg p-1">
 		<button
 			class="flex-1 flex items-center justify-center gap-2 py-2 px-4 rounded-md font-medium transition-colors {activeTab ===
 			'friends'
-				? 'bg-white text-gray-900 shadow-sm'
-				: 'text-gray-600 hover:text-gray-900'}"
+				? 'bg-white text-zinc-900 shadow-sm'
+				: 'text-zinc-600 hover:text-zinc-900'}"
 			onclick={() => (activeTab = "friends")}
 		>
 			<Users size={18} />
@@ -135,8 +135,8 @@
 		<button
 			class="flex-1 flex items-center justify-center gap-2 py-2 px-4 rounded-md font-medium transition-colors {activeTab ===
 			'circles'
-				? 'bg-white text-gray-900 shadow-sm'
-				: 'text-gray-600 hover:text-gray-900'}"
+				? 'bg-white text-zinc-900 shadow-sm'
+				: 'text-zinc-600 hover:text-zinc-900'}"
 			onclick={() => (activeTab = "circles")}
 		>
 			<CircleDashed size={18} />
@@ -163,7 +163,7 @@
 			<div class="flex-auto">
 				<button
 					type="button"
-					class="text-sm font-semibold text-teal-400 hover:text-orange-400 hover:underline inline-block my-2 focus:outline-none cursor-pointer"
+					class="text-sm font-semibold text-amber-500 dark:text-amber-400 hover:underline hover:underline inline-block my-2 focus:outline-none cursor-pointer"
 					onclick={() => {
 						show_search = !show_search;
 						if (show_search) {
@@ -225,7 +225,7 @@
 								<div class="my-6">
 									<Button
 										type="submit"
-										class="rounded hover:bg-orange-500 text-teal-700 font-semibold hover:text-white py-2 px-4 border border-teal-500 hover:border-transparent"
+										class="border border-dashed border-yellow-600 text-yellow-600 hover:border-solid hover:border-yellow-700 hover:text-yellow-700 dark:border-yellow-400 dark:text-yellow-400 dark:hover:border-yellow-300 dark:hover:text-yellow-300 cursor-pointer px-3 py-1.5 text-sm"
 										variant="outline"
 										>Search
 									</Button>
@@ -249,16 +249,10 @@
 						<div>
 							{#each searchResultUsers as user}
 								<div
-									class="p-2 my-2 border-1 border-gray-200 rounded-sm flex flex-row justify-between items-center"
+									class="p-2 my-2 border-1 border-zinc-200 rounded-sm flex flex-row justify-between items-center"
 								>
 									<div class="flex flex-row items-center">
-										<div class="rounded-full w-10 h-10 overflow-hidden mr-2 shrink-0">
-											{#if user.profile_photo_url}
-												<img src={"https://" + user.profile_photo_url} alt="profile picture" />
-											{:else}
-												<img src={bblogo} alt="profile picture" />
-											{/if}
-										</div>
+										<Avatar {user} class="h-10 mr-2" />
 										<span>
 											<Link url="/users/{user.id}"><p>{user.name}</p></Link>
 										</span>
@@ -284,7 +278,7 @@
 				<div class="relative w-48">
 					<Search
 						size={16}
-						class="absolute left-2 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none"
+						class="absolute left-2 top-1/2 -translate-y-1/2 text-zinc-400 pointer-events-none"
 					/>
 					<Input
 						id="friend_filter"
@@ -300,14 +294,14 @@
 			{#if friends.length === 0}
 				<p>You have no friends yet! Make some new ones :)</p>
 			{:else if filtered_friends.length === 0}
-				<p class="text-sm text-gray-500">No friends match "{friend_filter.trim()}"</p>
+				<p class="text-sm text-zinc-500">No friends match "{friend_filter.trim()}"</p>
 			{/if}
 			{#if selected_circle}
-				<p class="text-sm text-gray-500 pb-2">
+				<p class="text-sm text-zinc-500 pb-2">
 					Editing members of <span class="font-semibold">{selected_circle.name}</span>
 					<button
 						type="button"
-						class="md:hidden ml-2 font-semibold text-teal-400 hover:text-orange-400 hover:underline cursor-pointer"
+						class="md:hidden ml-2 font-semibold text-amber-500 dark:text-amber-400 hover:underline hover:underline cursor-pointer"
 						onclick={() => {
 							selected_circle_id = null;
 							activeTab = "circles";
@@ -367,7 +361,7 @@
 										type="submit"
 										title={"Add to " + selected_circle.name}
 										aria-label={"Add to " + selected_circle.name}
-										class="w-6 h-6 shrink-0 rounded-full border border-teal-500 text-teal-600 hover:bg-teal-500 hover:text-white font-bold leading-none cursor-pointer"
+										class="w-6 h-6 shrink-0 rounded-full border border-dashed border-yellow-600 text-yellow-600 hover:border-solid dark:border-yellow-400 dark:text-yellow-400 font-bold leading-none cursor-pointer"
 										>+
 									</button>
 								</form>
@@ -423,15 +417,15 @@
 					<div class="flex flex-row items-baseline gap-2">
 						<button
 							type="button"
-							class="font-semibold text-teal-400 hover:text-orange-400 hover:underline focus:outline-none cursor-pointer {selected_circle_id ===
+							class="font-semibold text-amber-500 dark:text-amber-400 hover:underline hover:underline focus:outline-none cursor-pointer {selected_circle_id ===
 							circle.id
-								? 'underline text-orange-400'
+								? 'underline text-amber-600 dark:text-amber-300'
 								: ''}"
 							onclick={() => toggle_circle(circle.id)}
 						>
 							{circle.name}
 						</button>
-						<span class="text-sm text-gray-500">
+						<span class="text-sm text-zinc-500">
 							{circle.members?.length ?? 0}
 							{(circle.members?.length ?? 0) === 1 ? "member" : "members"}
 						</span>

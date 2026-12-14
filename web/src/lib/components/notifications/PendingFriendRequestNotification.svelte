@@ -39,7 +39,7 @@
 				<Link url="/friends">accept friend request</Link>
 			</div>
 			<div class="px-4">
-				<button class="hover:text-orange-500 text-xl" onclick={() => {}}>x</button>
+				<button class="hover:text-red-500 text-xl" onclick={() => {}}>x</button>
 			</div>
 		</div>
 	</div>

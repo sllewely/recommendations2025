@@ -10,7 +10,7 @@
 
 <div
 	class={cn(
-		"bg-card dark:bg-darkcard text-card-foreground dark:text-darkcard-foreground rounded-lg border shadow-sm",
+		"rounded-xl bg-zinc-100 text-zinc-900 dark:bg-zinc-700/50 dark:text-zinc-100",
 		className,
 	)}
 	{...$$restProps}

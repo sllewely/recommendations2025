@@ -1,6 +1,7 @@
 <script lang="ts">
 	import Header from "$lib/components/Header.svelte";
 	import Footer from "$lib/components/Footer.svelte";
+	import HexBackground from "$lib/components/HexBackground.svelte";
 	import "../app.css";
 	import { current_user, isSignedIn } from "$lib/state/current_user.svelte.js";
 	import { onMount } from "svelte";
@@ -46,7 +47,9 @@
 	<title>Bumblebeans</title>
 </svelte:head>
 
-<div class="app dark:bg-gray-900 dark:text-gray-200">
+<div class="app dark:bg-zinc-800 dark:text-zinc-100">
+	<!-- light pastel honeycomb behind every page; its colors are light-only -->
+	<HexBackground class="fixed inset-0 -z-10 dark:hidden" />
 	<Header />
 
 	<Toaster closeButton={true} richColors={true} />

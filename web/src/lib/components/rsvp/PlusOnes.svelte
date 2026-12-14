@@ -79,7 +79,7 @@
 			<!-- styled like Link -->
 			<button
 				type="button"
-				class="cursor-pointer text-xs text-teal-400 hover:text-orange-400"
+				class="cursor-pointer text-xs text-amber-500 dark:text-amber-400 hover:underline"
 				onclick={() => (adding = true)}
 			>
 				add a plus one

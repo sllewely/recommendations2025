@@ -50,7 +50,7 @@
 	{#if is_too_long}
 		<button
 			type="button"
-			class="{buttonClass} font-semibold text-teal-400 hover:text-orange-400 hover:underline block w-fit focus:outline-none cursor-pointer"
+			class="{buttonClass} font-semibold text-amber-500 dark:text-amber-400 hover:underline hover:underline block w-fit focus:outline-none cursor-pointer"
 			onclick={toggleExpand}
 		>
 			{expanded ? "read less" : "read more..."}

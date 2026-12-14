@@ -4,32 +4,39 @@
 	import { type VariantProps, tv } from "tailwind-variants";
 
 	export const buttonVariants = tv({
-		base: "focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive inline-flex shrink-0 items-center justify-center gap-2 rounded-md text-sm font-medium whitespace-nowrap transition-all outline-none focus-visible:ring-[3px] disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+		// dashed outline buttons from the redesign (f6826f0, components/Button.svelte)
+		base: "inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 border bg-transparent text-sm whitespace-nowrap transition-colors outline-none focus-visible:border-solid aria-invalid:border-red-600 disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
 		variants: {
 			variant: {
-				default: "bg-primary text-primary-foreground hover:bg-primary/90 shadow-xs",
+				default:
+					"border-dashed border-yellow-600 text-yellow-600 dark:border-yellow-400 dark:text-yellow-400 hover:border-solid hover:border-yellow-700 hover:text-yellow-700 dark:hover:border-yellow-300 dark:hover:text-yellow-300",
 				destructive:
-					"bg-destructive hover:bg-destructive/90 focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40 dark:bg-destructive/60 text-white shadow-xs",
+					"border-dashed border-red-600 text-red-600 dark:border-red-400 dark:text-red-400 hover:border-solid hover:border-red-700 hover:text-red-700 dark:hover:border-red-300 dark:hover:text-red-300",
 				outline:
-					"bg-background hover:bg-accent hover:text-accent-foreground dark:bg-input/30 dark:border-input dark:hover:bg-input/50 border shadow-xs",
-				secondary: "bg-secondary text-secondary-foreground hover:bg-secondary/80 shadow-xs",
-				ghost: "hover:bg-accent hover:text-accent-foreground dark:hover:bg-accent/50",
-				link: "text-primary underline-offset-4 hover:underline",
-				event: "bg-event text-primary-foreground hover:bg-event/90",
-				post: "bg-post text-primary-foreground hover:bg-post/90",
-				recommendation: "bg-recommendation text-primary-foreground hover:bg-recommendation/90",
-				rsvp_going: "rounded-full bg-lime-200 text-black hover:bg-primary/90 shadow-xs",
-				rsvp_interested: "rounded-full bg-amber-200 text-black hover:bg-primary/90 shadow-xs",
-				rsvp_invited: "rounded-full bg-yellow-200 text-black hover:bg-primary/90 shadow-xs",
-				rsvp_hide: "rounded-full bg-slate-200 text-black hover:bg-primary/90 shadow-xs",
+					"border-dashed border-zinc-500 text-zinc-500 dark:border-zinc-400 dark:text-zinc-400 hover:border-solid hover:border-zinc-600 hover:text-zinc-600 dark:hover:border-zinc-300 dark:hover:text-zinc-300",
+				secondary:
+					"border-dashed border-zinc-500 text-zinc-500 dark:border-zinc-400 dark:text-zinc-400 hover:border-solid hover:border-zinc-600 hover:text-zinc-600 dark:hover:border-zinc-300 dark:hover:text-zinc-300",
+				ghost: "border-transparent hover:bg-zinc-100 dark:hover:bg-zinc-700/50",
+				link: "border-transparent text-amber-500 dark:text-amber-400 underline-offset-4 hover:underline",
+				event:
+					"border-dashed border-yellow-600 text-yellow-600 dark:border-yellow-400 dark:text-yellow-400 hover:border-solid hover:border-yellow-700 hover:text-yellow-700 dark:hover:border-yellow-300 dark:hover:text-yellow-300",
+				post: "border-dashed border-yellow-600 text-yellow-600 dark:border-yellow-400 dark:text-yellow-400 hover:border-solid hover:border-yellow-700 hover:text-yellow-700 dark:hover:border-yellow-300 dark:hover:text-yellow-300",
+				recommendation:
+					"border-dashed border-yellow-600 text-yellow-600 dark:border-yellow-400 dark:text-yellow-400 hover:border-solid hover:border-yellow-700 hover:text-yellow-700 dark:hover:border-yellow-300 dark:hover:text-yellow-300",
+				rsvp_going: "rounded-full border-transparent bg-lime-200 text-black hover:bg-lime-300",
+				rsvp_interested:
+					"rounded-full border-transparent bg-amber-200 text-black hover:bg-amber-300",
+				rsvp_invited:
+					"rounded-full border-transparent bg-yellow-200 text-black hover:bg-yellow-300",
+				rsvp_hide: "rounded-full border-transparent bg-zinc-200 text-black hover:bg-zinc-300",
 			},
 			size: {
-				default: "h-9 px-4 py-2 has-[>svg]:px-3",
-				sm: "h-8 gap-1.5 px-3 has-[>svg]:px-2.5",
-				lg: "h-10 rounded-md px-6 has-[>svg]:px-4",
-				icon: "size-9",
-				"icon-sm": "size-8",
-				"icon-lg": "size-10",
+				default: "h-8 px-3 py-1.5",
+				sm: "h-7 gap-1.5 px-2.5",
+				lg: "h-9 px-4",
+				icon: "size-8",
+				"icon-sm": "size-7",
+				"icon-lg": "size-9",
 			},
 		},
 		defaultVariants: {

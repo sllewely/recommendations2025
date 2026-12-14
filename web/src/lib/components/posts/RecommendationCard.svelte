@@ -92,7 +92,7 @@
 				<Card.Root
 					class={in_feed
 						? "border-0 bg-transparent shadow-none dark:bg-transparent"
-						: "border-yellow-500 border-2 hover:bg-yellow-100 dark:hover:bg-yellow-950 dark:bg-gray-900 dark:text-gray-200"}
+						: "border-yellow-500 border-2 hover:bg-yellow-100 dark:hover:bg-yellow-950 dark:bg-zinc-900 dark:text-zinc-200"}
 				>
 					{#if in_feed}
 						<div class="flex flex-row items-center gap-2">

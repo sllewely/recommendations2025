@@ -83,6 +83,6 @@
 		list-style-position: inside;
 	}
 	div.markddown :global(code) {
-		@apply bg-gray-200 p-1 rounded;
+		@apply bg-zinc-200 p-1 rounded;
 	}
 </style>

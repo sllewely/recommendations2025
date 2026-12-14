@@ -57,6 +57,6 @@
 <div class="flex justify-center mb-2 font-bold">
 	<Button onclick={click_subscribe}>Web notifications not enabled. Subscribe!!</Button>
 </div>
-<div class="flex justify-center p-2 mb-2 font-bold border-gray-800 rounded-sm border-1">
+<div class="flex justify-center p-2 mb-2 font-bold border-zinc-800 rounded-sm border-1">
 	I worked hard on web push notifications, so please enable them!!
 </div>

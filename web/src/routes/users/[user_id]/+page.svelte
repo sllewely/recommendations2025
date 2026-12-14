@@ -1,4 +1,5 @@
 <script lang="ts">
+	import Avatar from "$lib/components/users/Avatar.svelte";
 	import H1 from "$lib/components/text/H1.svelte";
 	import { Badge } from "$lib/components/ui/badge";
 	import type { User, FriendStatus, Feedable } from "$lib/api_calls/types";
@@ -6,7 +7,6 @@
 	import FeedItem from "$lib/components/posts/FeedItem.svelte";
 	import { Spinner } from "$lib/components/ui/spinner/index.js";
 	import { onMount } from "svelte";
-	import bblogo from "$lib/assets/android-launchericon-72-72.png";
 	import * as Collapsible from "$lib/components/ui/collapsible";
 	import { buttonVariants } from "$lib/components/ui/button/index.js";
 	import UserCard from "$lib/components/users/UserCard.svelte";
@@ -64,13 +64,7 @@
 	<div class="flex space-x-2 mb-4 items-baseline">
 		<div class="flex flex-row justify-between w-full">
 			<div class="flex flex-row">
-				<div class="rounded-full w-12 h-12 overflow-hidden mr-2">
-					{#if user.profile_photo_url}
-						<img src={"https://" + user.profile_photo_url} alt="profile picture" />
-					{:else}
-						<img src={bblogo} />
-					{/if}
-				</div>
+				<Avatar {user} class="h-12 mr-2" />
 				<H1>{user.name}</H1>
 			</div>
 			<FriendStatusButton user={data.user} friend_status_prop={data.friend_status.status} />

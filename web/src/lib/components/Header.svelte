@@ -49,7 +49,7 @@
 </script>
 
 <header class="text-white p-0 relative">
-	<div class="m-0 w-full flex items-center justify-between py-4 bg-gray-800">
+	<div class="m-0 w-full flex items-center justify-between py-4 bg-zinc-700">
 		<!-- Mobile spacer -->
 		<div class="md:hidden w-16"></div>
 
@@ -71,16 +71,16 @@
 		<div class="hidden md:block w-full text-center px-1">
 			<ul class="list-reset flex justify-center flex-wrap text-xs md:text-sm gap-3">
 				{#if isSignedIn()}
-					<li><a href="/posts" class="text-gray-400 hover:text-white">Posts</a></li>
+					<li><a href="/posts" class="text-zinc-300 hover:text-white">Posts</a></li>
 					<li>
-						<a href="/users/{current_user.id}" class="text-gray-400 hover:text-white">My profile</a>
+						<a href="/users/{current_user.id}" class="text-zinc-300 hover:text-white">My profile</a>
 					</li>
 				{/if}
-				<li><a href="/roadmap" class="text-gray-400 hover:text-white">Roadmap</a></li>
-				<li><a href="/about" class="text-gray-400 hover:text-white">About</a></li>
+				<li><a href="/roadmap" class="text-zinc-300 hover:text-white">Roadmap</a></li>
+				<li><a href="/about" class="text-zinc-300 hover:text-white">About</a></li>
 
 				{#if !isSignedIn()}
-					<li><a href="/create_account" class="text-gray-400 hover:text-white">Sign up</a></li>
+					<li><a href="/create_account" class="text-zinc-300 hover:text-white">Sign up</a></li>
 				{/if}
 			</ul>
 		</div>
@@ -89,37 +89,32 @@
 		<div
 			class="hidden md:flex items-center space-x-2 w-full md:text-sm/6 text-xs md:text-center justify-end whitespace-nowrap pe-2"
 		>
-			<a class="font-semibold text-gray-400 hover:text-orange-400" href="/bug_report"
-				>Report a bug</a
-			>
+			<a class="font-semibold text-zinc-300 hover:text-white" href="/bug_report">Report a bug</a>
 			{#if isSignedIn()}
-				<a
-					href="/users/{current_user.id}"
-					class="font-semibold text-gray-400 hover:text-orange-400"
-				>
+				<a href="/users/{current_user.id}" class="font-semibold text-zinc-300 hover:text-white">
 					<User />
 				</a>
-				<a class="font-semibold text-gray-400 hover:text-orange-400" href="/settings">
+				<a class="font-semibold text-zinc-300 hover:text-white" href="/settings">
 					<Settings />
 				</a>
 				{#if hasNotifications}
-					<a class="font-semibold text-red-600 hover:text-orange-400" href="/notifications">
+					<a class="font-semibold text-yellow-400 hover:text-yellow-300" href="/notifications">
 						<BellRing />
 					</a>
 				{:else}
-					<a class="font-semibold text-gray-400 hover:text-orange-400" href="/notifications">
+					<a class="font-semibold text-zinc-300 hover:text-white" href="/notifications">
 						<Bell />
 					</a>
 				{/if}
 				<button
 					type="button"
-					class="cursor-pointer font-semibold text-gray-400 hover:text-orange-400"
+					class="cursor-pointer font-semibold text-zinc-300 hover:text-white"
 					onclick={log_out}
 					>Log out
 					<span aria-hidden="true">&rarr;</span></button
 				>
 			{:else}
-				<a href="/sign_in" class="font-semibold text-gray-400 hover:text-orange-400"
+				<a href="/sign_in" class="font-semibold text-zinc-300 hover:text-white"
 					>Log in <span aria-hidden="true">&rarr;</span></a
 				>
 			{/if}
@@ -128,21 +123,21 @@
 		<!-- Mobile right side: hamburger menu -->
 		<div class="md:hidden flex items-center pr-4 gap-2">
 			<a href="" onclick={reloadPage}>
-				<RotateCw class="text-gray-400 hover:text-orange-400" size={24} />
+				<RotateCw class="text-zinc-300 hover:text-white" size={24} />
 			</a>
 			{#if hasNotifications}
-				<a class="font-semibold text-red-600 hover:text-orange-400" href="/notifications">
+				<a class="font-semibold text-yellow-400 hover:text-yellow-300" href="/notifications">
 					<BellRing />
 				</a>
 			{:else}
-				<a class="font-semibold text-gray-400 hover:text-orange-400" href="/notifications">
+				<a class="font-semibold text-zinc-300 hover:text-white" href="/notifications">
 					<Bell />
 				</a>
 			{/if}
 			<!-- Mobile hamburger menu button -->
 			<button
 				type="button"
-				class="text-gray-400 hover:text-white focus:outline-none"
+				class="text-zinc-300 hover:text-white focus:outline-none"
 				onclick={toggleMobileMenu}
 			>
 				{#if mobileMenuOpen}
@@ -157,49 +152,49 @@
 	<!-- Mobile menu dropdown -->
 	{#if mobileMenuOpen}
 		<div
-			class="md:hidden absolute top-full left-0 right-0 bg-gray-800 border-t border-gray-600 z-50"
+			class="md:hidden absolute top-full left-0 right-0 bg-zinc-700 border-t border-zinc-600 z-50"
 		>
 			<ul class="py-4 px-4 space-y-3">
 				{#if isSignedIn()}
 					<li>
 						<a
 							href="/posts"
-							class="block text-gray-400 hover:text-white py-2"
+							class="block text-zinc-300 hover:text-white py-2"
 							onclick={closeMobileMenu}>Posts</a
 						>
 					</li>
 					<li>
 						<a
 							href="/friends"
-							class="block text-gray-400 hover:text-white py-2"
+							class="block text-zinc-300 hover:text-white py-2"
 							onclick={closeMobileMenu}>Friends</a
 						>
 					</li>
 					<li>
 						<a
 							href="/recommendations/users/{current_user.id}"
-							class="block text-gray-400 hover:text-white py-2"
+							class="block text-zinc-300 hover:text-white py-2"
 							onclick={closeMobileMenu}>Saved Recommendations</a
 						>
 					</li>
 					<li>
 						<a
 							href="/users/{current_user.id}"
-							class="block text-gray-400 hover:text-white py-2"
+							class="block text-zinc-300 hover:text-white py-2"
 							onclick={closeMobileMenu}>My Profile</a
 						>
 					</li>
 					<li>
 						<a
 							href="/settings"
-							class="block text-gray-400 hover:text-white py-2"
+							class="block text-zinc-300 hover:text-white py-2"
 							onclick={closeMobileMenu}>Settings</a
 						>
 					</li>
-					<li class="border-t border-gray-600 pt-3">
+					<li class="border-t border-zinc-600 pt-3">
 						<button
 							type="button"
-							class="block w-full text-left cursor-pointer font-semibold text-gray-400 hover:text-orange-400 py-2"
+							class="block w-full text-left cursor-pointer font-semibold text-zinc-300 hover:text-white py-2"
 							onclick={() => {
 								closeMobileMenu();
 								log_out();
@@ -211,14 +206,14 @@
 					<li>
 						<a
 							href="/sign_in"
-							class="block text-gray-400 hover:text-white py-2"
+							class="block text-zinc-300 hover:text-white py-2"
 							onclick={closeMobileMenu}>Log in</a
 						>
 					</li>
 					<li>
 						<a
 							href="/create_account"
-							class="block text-gray-400 hover:text-white py-2"
+							class="block text-zinc-300 hover:text-white py-2"
 							onclick={closeMobileMenu}>Sign up</a
 						>
 					</li>
@@ -226,21 +221,21 @@
 				<li>
 					<a
 						href="/roadmap"
-						class="block text-gray-400 hover:text-white py-2"
+						class="block text-zinc-300 hover:text-white py-2"
 						onclick={closeMobileMenu}>Roadmap</a
 					>
 				</li>
 				<li>
 					<a
 						href="/about"
-						class="block text-gray-400 hover:text-white py-2"
+						class="block text-zinc-300 hover:text-white py-2"
 						onclick={closeMobileMenu}>About</a
 					>
 				</li>
 				<li>
 					<a
 						href="/bug_report"
-						class="block text-gray-400 hover:text-white py-2"
+						class="block text-zinc-300 hover:text-white py-2"
 						onclick={closeMobileMenu}>Report a Bug</a
 					>
 				</li>
@@ -250,15 +245,15 @@
 
 	<!-- Desktop secondary nav for signed-in users -->
 	{#if isSignedIn()}
-		<div class="hidden md:block mx-auto flex items-center justify-between py-2 px-3 bg-gray-600">
+		<div class="hidden md:block mx-auto flex items-center justify-between py-2 px-3 bg-zinc-600">
 			<div></div>
 			<div>
 				<ul class="list-reset flex justify-center flex-wrap text-xs md:text-sm gap-3">
-					<li><a href="/friends" class="text-gray-400 hover:text-white">Friends</a></li>
+					<li><a href="/friends" class="text-zinc-300 hover:text-white">Friends</a></li>
 					<li>
 						<a
 							href="/recommendations/users/{current_user.id}"
-							class="text-gray-400 hover:text-white">Saved Recommendations</a
+							class="text-zinc-300 hover:text-white">Saved Recommendations</a
 						>
 					</li>
 				</ul>

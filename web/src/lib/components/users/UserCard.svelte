@@ -19,15 +19,16 @@
 	<Avatar {user} class="mr-2" />
 	<div class="flex flex-col">
 		<div class="flex flex-row items-center gap-2">
-			<a class="text-teal-400 hover:text-orange-400 font-bold" href={`/users/${user.id}`}
-				>{user.name}</a
+			<a
+				class="text-yellow-500 hover:underline dark:text-yellow-400 font-bold"
+				href={`/users/${user.id}`}>{user.name}</a
 			>
 			{#if show_friendship_status && user.friendship_status}
 				<FriendshipBadge status={user.friendship_status} />
 			{/if}
 		</div>
 		{#if subtitle}
-			<span class="flex flex-row items-center gap-1.5 text-sm text-gray-500 dark:text-gray-400">
+			<span class="flex flex-row items-center gap-1.5 text-sm text-zinc-500 dark:text-zinc-400">
 				{subtitle}
 				{@render subtitle_extra?.()}
 			</span>

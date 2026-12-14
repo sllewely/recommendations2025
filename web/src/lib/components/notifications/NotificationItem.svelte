@@ -106,7 +106,7 @@
 	<Item.Root
 		variant={notification.active ? "default" : "muted"}
 		size="sm"
-		class="border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-800"
+		class="border border-zinc-200 dark:border-zinc-700 hover:bg-zinc-50 dark:hover:bg-zinc-800"
 		onclick={() => {
 			if (notification.active) clear_notif();
 		}}

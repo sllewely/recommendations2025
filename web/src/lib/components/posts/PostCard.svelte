@@ -26,7 +26,7 @@
 				<Card.Root
 					class={in_feed
 						? "border-0 bg-transparent shadow-none dark:bg-transparent"
-						: "border-orange-500 hover:bg-orange-100 dark:hover:bg-orange-900 dark:bg-gray-900 dark:text-gray-200"}
+						: "border border-dashed border-transparent hover:border-sky-500 dark:hover:border-sky-200"}
 				>
 					{#if feed_item.title}
 						<Card.Header class={in_feed ? "p-0 pb-1" : "px-3 pt-2"}>

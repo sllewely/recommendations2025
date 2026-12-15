@@ -7,6 +7,8 @@
 	import { onMount } from "svelte";
 	import { invalidateAll } from "$app/navigation";
 	import { Star } from "lucide-svelte";
+	import * as Collapsible from "$lib/components/ui/collapsible";
+	import { ChevronDown, ChevronRight } from "@lucide/svelte";
 
 	let {
 		proposed_times,
@@ -105,6 +107,8 @@
 	// the star that should play its pop animation; pops re-keys it so it can replay
 	let just_clicked_id = $state<string | null>(null);
 	let pops = $state(0);
+	// collapsed once a time is confirmed; the trigger reopens it
+	let open = $state(!chosen_proposed_time_id);
 	// leave room for the star column so times line up
 	let show_stars = $derived(is_host || !!chosen_id);
 
@@ -130,6 +134,8 @@
 		// reload the event so its start time and status update
 		await invalidateAll();
 		pending_chosen_id = undefined;
+		// let the star pop finish before collapsing
+		if (choose) setTimeout(() => (open = !chosen_id), 600);
 	};
 
 	const toggleVote = async (pt: ProposedTime) => {
@@ -160,68 +166,82 @@
 	};
 </script>
 
-<div class="flex flex-col gap-2">
-	<span class="text-xl">Find a time</span>
-	<p class="text-xs font-light">
-		Vote for the times that work for you.{#if is_host}
-			Click a star to choose the winner, or click it again to unconfirm.{/if}
-	</p>
-	{#each times as pt (pt.id)}
-		{@const chosen = pt.id === chosen_id}
-		{@const star_class = `size-12 transition-colors duration-500 ${
-			chosen ? "fill-yellow-400 text-yellow-500" : "fill-transparent text-muted-foreground"
-		}`}
-		<div class="flex flex-row items-center justify-between gap-2">
-			<div class="flex flex-row items-center gap-3">
-				{#if show_stars}
-					{#key pt.id === just_clicked_id ? pops : 0}
-						<span class="shrink-0" class:star-pop={pt.id === just_clicked_id}>
-							{#if is_host}
-								<button
-									type="button"
-									class="block cursor-pointer rounded-full hover:scale-110 transition-transform"
-									aria-label={chosen ? "unconfirm this time" : "choose this time"}
-									aria-pressed={chosen}
-									onclick={() => toggleChosen(pt)}
-								>
-									<Star class={star_class} />
-								</button>
-							{:else}
-								<!-- placeholder keeps the times aligned with the chosen one -->
-								<Star class={star_class} style={chosen ? "" : "visibility: hidden"} />
+<Collapsible.Root bind:open>
+	<Collapsible.Trigger type="button" class="flex items-center gap-2 cursor-pointer">
+		{#if open}
+			<ChevronDown size={20} />
+		{:else}
+			<ChevronRight size={20} />
+		{/if}
+		<span class="text-xl">Find a time</span>
+		{#if !open && chosen_id}
+			<span class="text-sm text-muted-foreground">confirmed {formatted[chosen_id] ?? ""}</span>
+		{/if}
+	</Collapsible.Trigger>
+	<Collapsible.Content>
+		<div class="flex flex-col gap-2 pt-2">
+			<p class="text-xs font-light">
+				Vote for the times that work for you.{#if is_host}
+					Click a star to choose the winner, or click it again to unconfirm.{/if}
+			</p>
+			{#each times as pt (pt.id)}
+				{@const chosen = pt.id === chosen_id}
+				{@const star_class = `size-12 transition-colors duration-500 ${
+					chosen ? "fill-yellow-400 text-yellow-500" : "fill-transparent text-muted-foreground"
+				}`}
+				<div class="flex flex-row items-center justify-between gap-2">
+					<div class="flex flex-row items-center gap-3">
+						{#if show_stars}
+							{#key pt.id === just_clicked_id ? pops : 0}
+								<span class="shrink-0" class:star-pop={pt.id === just_clicked_id}>
+									{#if is_host}
+										<button
+											type="button"
+											class="block cursor-pointer rounded-full hover:scale-110 transition-transform"
+											aria-label={chosen ? "unconfirm this time" : "choose this time"}
+											aria-pressed={chosen}
+											onclick={() => toggleChosen(pt)}
+										>
+											<Star class={star_class} />
+										</button>
+									{:else}
+										<!-- placeholder keeps the times aligned with the chosen one -->
+										<Star class={star_class} style={chosen ? "" : "visibility: hidden"} />
+									{/if}
+								</span>
+							{/key}
+						{/if}
+						<div class="flex flex-col">
+							<span class:font-bold={chosen} class:text-lg={chosen}>
+								{formatted[pt.id] ?? ""}
+							</span>
+							{#if voterNames(pt).length > 0}
+								<span class="text-xs text-muted-foreground">
+									{voterNames(pt).join(", ")}
+								</span>
 							{/if}
+						</div>
+					</div>
+					<div class="flex flex-row items-center gap-2">
+						<span class="text-sm text-muted-foreground">
+							{pt.vote_count}
+							{pt.vote_count === 1 ? "vote" : "votes"}
 						</span>
-					{/key}
-				{/if}
-				<div class="flex flex-col">
-					<span class:font-bold={chosen} class:text-lg={chosen}>
-						{formatted[pt.id] ?? ""}
-					</span>
-					{#if voterNames(pt).length > 0}
-						<span class="text-xs text-muted-foreground">
-							{voterNames(pt).join(", ")}
-						</span>
-					{/if}
+						{#if my_user || guest_mode}
+							<Button
+								size="sm"
+								variant={iVoted(pt) ? "default" : "outline"}
+								onclick={() => toggleVote(pt)}
+							>
+								{iVoted(pt) ? "Works for me ✓" : "Works for me"}
+							</Button>
+						{/if}
+					</div>
 				</div>
-			</div>
-			<div class="flex flex-row items-center gap-2">
-				<span class="text-sm text-muted-foreground">
-					{pt.vote_count}
-					{pt.vote_count === 1 ? "vote" : "votes"}
-				</span>
-				{#if my_user || guest_mode}
-					<Button
-						size="sm"
-						variant={iVoted(pt) ? "default" : "outline"}
-						onclick={() => toggleVote(pt)}
-					>
-						{iVoted(pt) ? "Works for me ✓" : "Works for me"}
-					</Button>
-				{/if}
-			</div>
+			{/each}
 		</div>
-	{/each}
-</div>
+	</Collapsible.Content>
+</Collapsible.Root>
 
 {#if guest_mode}
 	<GuestRsvpDialog
